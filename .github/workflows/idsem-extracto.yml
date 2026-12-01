@@ -1,0 +1,30 @@
+name: IDSEM · extracto ACS 2020-2024
+
+# Solo se ejecuta al empujar a la rama idsem-datos; no modifica main ni el sitio.
+on:
+  push:
+    branches: [idsem-datos]
+    paths: [repositorio/idsem/extraer_acs_idsem.py, .github/workflows/idsem-extracto.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  extraer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Descargar tablas oficiales de la ACS
+        run: python repositorio/idsem/extraer_acs_idsem.py
+      - name: Guardar el extracto en la rama idsem-datos
+        run: |
+          git config user.name "territorio78-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repositorio/idsem/acs5_2024
+          git diff --cached --quiet && exit 0
+          git commit -m "IDSEM: extracto ACS 2020-2024 para Puerto Rico y municipios"
+          git push
