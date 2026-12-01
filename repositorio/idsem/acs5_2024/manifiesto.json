@@ -1,96 +1,111 @@
 {
  "fuente": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
- "consultado_utc": "2026-12-01T09:47:05+00:00",
+ "consultado_utc": "2026-12-01T09:48:32+00:00",
  "tablas": {
   "B10050": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b10050.dat",
    "sha256": "2a56c751abbd90b0d6f1f0b6a4c497affa56ae490b0ffded240b90e7a6fd36e1",
    "columnas": 21,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B10050.json"
   },
   "B14002": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b14002.dat",
    "sha256": "d18098cdd18e6bae963fa000b12d84f99da0c0ef97ed785dbba210d438ab738c",
    "columnas": 99,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B14002.json"
   },
   "B14003": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b14003.dat",
    "sha256": "352cb5cfa0e47ed63486833fe9683752f4be200e7786f97ba1cc97435ecab2b3",
    "columnas": 115,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B14003.json"
   },
   "B15003": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b15003.dat",
    "sha256": "d0c8609e958022459215c8a31d7452ef7528ee8dd70fbb6f9a99de0f491f42d7",
    "columnas": 51,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B15003.json"
   },
   "B17010": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17010.dat",
    "sha256": "98b8445be928deed8270cf2aa7e7101a3c74ccc286f0198cdd36829759823c40",
    "columnas": 83,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B17010.json"
   },
   "B19013": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
    "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
    "columnas": 3,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B19013.json"
   },
   "B19083": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19083.dat",
    "sha256": "338f7a1191eaaf3913913e78c36aaa9d82f2b5c8faaf889be2e597b28869205e",
    "columnas": 3,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B19083.json"
   },
   "B22001": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b22001.dat",
    "sha256": "0165402d75b47dca82e475ccbf797c1abd7a47eb49b1e563c3efefee926fce64",
    "columnas": 15,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B22001.json"
   },
   "B22002": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b22002.dat",
    "sha256": "3d21eed7be0d8760e52559c07e6dd089f7d8f201ef9707e2de7076fa0b241c62",
    "columnas": 55,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B22002.json"
   },
   "B23001": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b23001.dat",
    "sha256": "6ed17d1d99e0858ea31de18a68be87f3bdbf0a7f52d317a64d79a181e0fb1257",
    "columnas": 347,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B23001.json"
   },
   "B25003": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
    "sha256": "68e963e1ed60fcf6b0658579cefc6498b7a9eb780b9f3e87fd1b9775c4d4ac6c",
    "columnas": 7,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B25003.json"
   },
   "B25044": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25044.dat",
    "sha256": "db636e7d249d1f5c83aae67589b47f199827e2969ba6128cae101ac0d1c3e86e",
    "columnas": 31,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B25044.json"
   },
   "B27001": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b27001.dat",
    "sha256": "af9b1cad8178ebc85fa96a32b615a3f7a5f98ead7afabc68922614c68eb976ad",
    "columnas": 115,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B27001.json"
   },
   "B27002": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b27002.dat",
    "sha256": "01e90fc78ba25ae422972cec1ac2d4d64fc384fa9bc67c31731405b185281f19",
    "columnas": 115,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B27002.json"
   },
   "B01001": {
    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01001.dat",
    "sha256": "1637b18a96881b81e050df1cd3d5ac38a33208b9b69b40e1dbeb3c4e13718f0e",
    "columnas": 99,
-   "filas": 79
+   "filas": 79,
+   "etiquetas": "https://api.census.gov/data/2024/acs/acs5/groups/B01001.json"
   }
  }
 }
