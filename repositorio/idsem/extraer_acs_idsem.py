@@ -38,4 +38,12 @@ for t in TABLAS:
         w = csv.writer(f); w.writerow(campos); w.writerows(filas)
     manifiesto["tablas"][t] = {"url": url, "sha256": hashlib.sha256(body).hexdigest(), "columnas": len(campos), "filas": len(filas)}
     print(t, len(campos), "columnas,", len(filas), "filas")
+# Etiquetas oficiales de cada celda (metadatos de la API; no requieren clave)
+os.makedirs(os.path.join(OUT, "etiquetas"), exist_ok=True)
+for t in TABLAS:
+    url = f"https://api.census.gov/data/{YEAR}/acs/acs5/groups/{t}.json"
+    g = json.loads(bajar(url))["variables"]
+    et = {k: {"label": v["label"], "concept": v.get("concept")} for k, v in sorted(g.items()) if k.endswith("E")}
+    json.dump({"url": url, "variables": et}, open(os.path.join(OUT, "etiquetas", f"{t}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    manifiesto["tablas"][t]["etiquetas"] = url
 json.dump(manifiesto, open(os.path.join(OUT, "manifiesto.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
