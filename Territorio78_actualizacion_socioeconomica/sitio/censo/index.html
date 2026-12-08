@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatorio Censal de Puerto Rico</title>
+<meta name="description" content="Consulta estadísticas oficiales del Censo de Estados Unidos para Puerto Rico, sus municipios y barrios.">
+<link rel="stylesheet" href="style.css?v=20261205a">
+<script type="module" src="app.js?v=20261205a"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<aside class="sidebar" aria-label="Navegación principal">
+  <a class="brand" href="#inicio"><span class="brand-icon" data-icon="brand"></span><span>Observatorio<strong>Censal PR</strong></span></a>
+  <a href="../index.html#censo" style="display:block;font-size:13px;font-weight:600;margin:4px 0 14px;text-decoration:none">← Volver a Territorio 78</a>
+  <p class="nav-label">OBSERVATORIO</p>
+  <nav>
+    <a href="#inicio" data-nav="inicio"><i data-icon="grid"></i>Resumen</a>
+    <a href="#explorar" data-nav="explorar"><i data-icon="chart"></i>Explorar datos</a>
+    <a href="#mapa" data-nav="mapa"><i data-icon="map"></i>Mapa interactivo</a>
+    <a href="#comparar" data-nav="comparar"><i data-icon="layers"></i>Comparar periodos</a>
+    <a href="#demografia" data-nav="demografia"><i data-icon="chart"></i>Análisis demográfico</a>
+    <a href="#socioeconomico" data-nav="socioeconomico"><i data-icon="chart"></i>Análisis socioeconómico</a>
+    <a href="#catalogo" data-nav="catalogo"><i data-icon="layers"></i>Catálogo de productos</a>
+    <a href="#metodologia" data-nav="metodologia"><i data-icon="book"></i>Fuentes y metodología</a>
+  </nav>
+  <div class="sidebar-foot"><i data-icon="shield"></i><div><strong>Fuentes oficiales</strong><span>U.S. Census Bureau</span></div></div>
+</aside>
+<main id="contenido">
+  <header class="topbar">
+    <div><span class="top-brand">Censo Puerto Rico</span><span class="top-slash">/</span><span id="breadcrumb">Resumen</span></div>
+    <a class="minor top-source" href="https://data.census.gov/" target="_blank" rel="noopener">data.census.gov <i data-icon="external"></i></a>
+  </header>
+  <div class="content">
+    <section id="inicio" aria-label="Resumen">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> PUERTO RICO</div>
+          <h1>Observatorio<br>Censal de Puerto Rico</h1>
+          <p>Explora datos oficiales de población, vivienda, economía y movilidad para Puerto Rico, sus municipios y barrios.</p>
+          <div class="hero-actions"><a class="btn hero-main" href="#explorar">Explorar datos <i data-icon="arrow"></i></a><a class="btn hero-secondary" href="#catalogo">Ver catálogo</a></div>
+        </div>
+        <div id="hero-map" aria-hidden="true"></div>
+      </div>
+      <div class="section-header overview-head"><div><h2>Puerto Rico en cifras</h2><p>Indicadores para el territorio completo.</p></div><span class="pill"><span></span> Datos oficiales</span></div>
+      <div class="kpis" id="kpis" aria-live="polite"><p>Cargando indicadores oficiales…</p></div>
+    </section>
+    <section id="explorar" aria-labelledby="explorar-title">
+      <div class="section-header"><div><h2 id="explorar-title">Explorador de datos</h2><p>Selecciona un producto, un indicador y la geografía. Puedes limitar la consulta a uno o varios municipios, o a un Área Funcional.</p></div><div class="exports"><button id="export-csv" class="btn neutral" disabled><i data-icon="download"></i> CSV</button><button id="export-xlsx" class="btn accent" disabled><i data-icon="download"></i> Excel</button></div></div>
+      <div id="data-error" class="notice" hidden></div>
+      <div class="panel filter-grid">
+        <label>Producto<select id="product" disabled></select></label>
+        <label>Periodo<select id="year" disabled></select></label>
+        <label>Indicador<select id="indicator" disabled></select></label>
+        <label>Geografía<select id="level" disabled><option value="municipio">Municipios</option><option value="barrio">Barrios y barrios-pueblo</option><option value="pr">Puerto Rico</option></select></label>
+        <div id="parent-label" class="mp-field"><span>Municipios</span><div id="parent-sel"><button class="btn neutral mp-btn" type="button" disabled>Todos los municipios</button></div></div>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div class="viz-grid">
+        <article class="panel viz-card" id="mapa">
+          <div class="card-head"><div><h3><i data-icon="map"></i> Mapa interactivo</h3><p id="map-caption">Límites oficiales del Censo</p></div><div class="exports"><button id="drill-map" class="btn small accent" type="button" hidden>Ver barrios</button><button id="clear-map" class="btn small neutral" type="button" hidden>Restablecer</button></div></div>
+          <div class="map-frame" id="map-frame"></div>
+          <div class="map-legend" id="legend"></div>
+          <p id="map-source" class="map-source">Selecciona un área del mapa para consultar su valor.</p>
+        </article>
+        <article class="panel viz-card">
+          <div class="card-head"><div><h3><i data-icon="chart"></i> Gráfica</h3><p id="chart-caption">Usa los filtros para comparar geografías.</p></div>
+          <select id="chart-mode" title="Tipo de gráfica" aria-label="Tipo de gráfica"><option value="rank">Comparación</option><option value="trend">Serie temporal</option></select></div>
+          <div class="chart-body" id="chart"></div>
+        </article>
+      </div>
+      <article class="panel table-card">
+        <div class="card-head"><div><h3><i data-icon="table"></i> Tabla de resultados</h3><p id="table-caption"></p></div><label class="search-field"><i data-icon="search"></i><input id="table-search" type="search" placeholder="Buscar geografía…" aria-label="Buscar geografía"></label></div>
+        <div class="table-scroll"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+        <div id="pagination" class="pagination"></div>
+        <div id="data-source" class="source-line"></div>
+      </article>
+    </section>
+    <section id="comparar" aria-labelledby="comparar-title">
+      <div class="section-header"><div><h2 id="comparar-title">Comparar productos y periodos</h2><p>Tablas comparativas descargables y mapas por indicador para municipios y barrios. Cada comparación se evalúa con las reglas de comparabilidad del Census Bureau.</p></div></div>
+      <div class="cmp-tabs-main" role="tablist"><button type="button" class="btn accent" data-cmp="tabla" role="tab" aria-selected="true">Tabla comparativa</button><button type="button" class="btn neutral" data-cmp="mapas" role="tab" aria-selected="false">Mapas comparativos</button><button type="button" class="btn neutral" data-cmp="criterios" role="tab" aria-selected="false">Criterios</button></div>
+
+      <div id="cmp-pane-tabla" class="cmp-pane">
+        <div class="panel cmp-controls">
+          <div class="cmp-row">
+            <label>Geografía<select id="cmp-level"><option value="pr">Puerto Rico</option><option value="municipio" selected>Municipios</option><option value="barrio">Barrios y barrios-pueblo</option></select></label>
+            <div id="cmp-sel-label" class="mp-field"><span>Municipios</span><div id="cmp-sel"></div></div>
+            <label class="check"><input type="checkbox" id="cmp-adjust" checked> Ajustar dólares de la ACS por inflación (R-CPI-U-RS)</label>
+            <span id="cmp-count" class="cmp-count"></span>
+          </div>
+          <div class="cmp-pick"><div><h3>Publicaciones <small>(2 a 6)</small></h3><div id="cmp-pubs" class="picker"></div></div><div><h3>Indicadores <small>(1 a 4)</small></h3><div id="cmp-inds" class="picker inds"></div></div></div>
+        </div>
+        <div id="cmp-coh" class="cmp-coh"></div>
+        <article class="panel table-card">
+          <div class="card-head"><div><h3><i data-icon="table"></i> Tabla comparativa</h3><p id="cmp-tests"></p></div><div class="exports"><label class="search-field"><i data-icon="search"></i><input id="cmp-search" type="search" placeholder="Buscar geografía…" aria-label="Buscar geografía"></label><button id="cmp-dl-csv" class="btn neutral" disabled><i data-icon="download"></i> CSV</button><button id="cmp-dl-xlsx" class="btn accent" disabled><i data-icon="download"></i> Excel</button></div></div>
+          <div id="cmp-tabs" class="cmp-indtabs"></div>
+          <div id="cmp-table"></div>
+          <div class="source-line">Los cambios se calculan entre periodos consecutivos y del primero al último. Diferencia significativa: |Z| &gt; 1.645 (90 %), con error estándar = margen / 1.645. Pasa el cursor sobre una celda para ver la prueba. El Excel incluye los valores, los cambios, la evaluación de coherencia y los criterios con sus fuentes.</div>
+        </article>
+      </div>
+
+      <div id="cmp-pane-mapas" class="cmp-pane" hidden>
+        <div class="panel cmp-controls">
+          <div class="cmp-row">
+            <label>Geografía<select id="map-level"><option value="municipio" selected>Municipios</option><option value="barrio">Barrios y barrios-pueblo</option></select></label>
+            <div class="mp-field"><span>Municipios</span><div id="map-sel"></div></div>
+            <label class="grow">Indicador<select id="map-ind"></select></label>
+            <label>Clases<select id="map-breaks"><option value="quantile">Cuantiles comunes</option><option value="equal">Intervalos iguales</option></select></label>
+            <label class="check"><input type="checkbox" id="map-change" checked> Mapa de cambio</label>
+            <span id="map-count" class="cmp-count"></span>
+          </div>
+          <div class="cmp-pick one"><div><h3>Periodos <small>(municipios: hasta 4 · barrios: hasta 2)</small></h3><div id="map-pubs" class="picker"></div></div></div>
+        </div>
+        <div id="map-coh" class="cmp-coh"></div>
+        <article class="panel">
+          <div class="card-head"><div><h3><i data-icon="map"></i> Mapas</h3><p>Los recuentos se mapean como densidades o tasas; los colores usan cortes comunes a todos los paneles.</p></div><div class="exports"><button id="map-dl-svg" class="btn neutral" disabled><i data-icon="download"></i> SVG</button><button id="map-dl-png" class="btn accent" disabled><i data-icon="download"></i> PNG</button></div></div>
+          <div id="map-panels" class="cmp-maps"></div>
+          <div id="map-legend2" class="cmp-legend"></div>
+          <p id="map-note" class="map-source"></p>
+        </article>
+      </div>
+
+      <div id="cmp-pane-criterios" class="cmp-pane" hidden>
+        <article class="panel cmp-criteria-card">
+          <h3>¿Cuántas comparaciones son adecuadas?</h3>
+          <div class="crit-grid">
+            <div><h4>Tablas</h4><ul><li><b>De 2 a 6 publicaciones.</b> Seis cubre una edición completa de estimados de población (2020–2025) o los censos de 1970 a 2020; más columnas vuelven ilegible la tabla.</li><li><b>De 1 a 4 indicadores.</b> Cada indicador añade sus propias pruebas; cuatro mantiene la tabla legible y el número de pruebas acotado.</li><li><b>Cambios entre periodos consecutivos y del primero al último</b>, no todos contra todos: con 6 periodos son 6 diferencias por indicador en lugar de 15, lo que reduce los falsos positivos (al 90 %, uno de cada diez cambios nulos puede salir significativo por azar).</li><li>En la ACS de 5 años, como solo se comparan periodos que no se solapan, caben a lo sumo 4 (2005–2009, 2010–2014, 2015–2019 y 2020–2024).</li></ul></div>
+            <div><h4>Mapas</h4><ul><li><b>Un indicador por mapa</b>: un mapa, un mensaje.</li><li><b>Municipios: hasta 4 periodos y un mapa de cambio</b> (5 paneles). Con 78 unidades, cuatro paneles con la misma leyenda siguen siendo comparables a simple vista.</li><li><b>Barrios: hasta 2 periodos y un mapa de cambio</b> (3 paneles). Con unos 900 barrios, márgenes de error amplios y cambios de límites, más paneles inducen comparaciones engañosas.</li><li><b>Cortes comunes</b> (cuantiles combinados, 5 clases) para que cada color signifique lo mismo en todos los paneles; las leyendas coincidentes mejoran en cerca de 28 % la precisión al comparar mapas en serie (Brewer y Pickle, 2002).</li><li>Los recuentos se mapean como <b>tasas o densidades</b>; los cambios no significativos y las áreas con límites distintos se muestran en gris.</li></ul></div>
+          </div>
+          <h3 style="margin-top:16px">Reglas de coherencia aplicadas</h3>
+          <ul id="cmp-criteria" class="crit-list"></ul>
+        </article>
+      </div>
+    </section>
+    <section id="demografia" aria-labelledby="demografia-title">
+      <div class="section-header"><div><h2 id="demografia-title">Análisis demográfico</h2><p>Componentes del cambio de población, migración neta por municipio, estructura por edad y crecimiento, calculados con fórmulas demográficas estándar a partir de fuentes oficiales. Se actualiza solo cuando el Census Bureau publica una nueva edición.</p><p class="map-source" id="dm-meta"></p></div><div class="exports dm-exports"><span class="dm-ex-label">Vista actual:</span><button class="btn neutral" data-export="pdf"><i data-icon="download"></i> PDF</button><button class="btn neutral" data-export="jpeg"><i data-icon="download"></i> JPEG</button><button class="btn neutral" data-export="pdf" data-todo="1"><i data-icon="download"></i> Informe completo (PDF)</button><button id="dm-dl" class="btn accent"><i data-icon="download"></i> Excel</button><span id="dm-ex-status" class="dm-ex-status" role="status"></span></div></div>
+      <div id="dm-root">
+      <div class="cmp-tabs-main" role="tablist"><button type="button" class="btn accent" data-dm="componentes" role="tab" aria-selected="true">Componentes del cambio</button><button type="button" class="btn neutral" data-dm="migracion" role="tab" aria-selected="false">Migración neta municipal</button><button type="button" class="btn neutral" data-dm="estructura" role="tab" aria-selected="false">Estructura por edad</button><button type="button" class="btn neutral" data-dm="crecimiento" role="tab" aria-selected="false">Crecimiento</button><button type="button" class="btn neutral" data-dm="proyeccion" role="tab" aria-selected="false">Proyección 2030–2035</button><button type="button" class="btn neutral" data-dm="formulas" role="tab" aria-selected="false">Fórmulas y análisis recomendados</button></div>
+
+      <div class="panel dm-selbar"><div class="mp-field"><span>Municipios en tablas y mapas</span><div id="dm-sel"></div></div><p class="map-source">Elige varios municipios o un Área Funcional para limitar las tablas y los mapas de migración, estructura por edad, crecimiento y proyección. Con dos o más municipios aparece una fila con el total del grupo: los recuentos se suman y las tasas e índices se recalculan con esas sumas.</p></div>
+      <div id="dm-pane-componentes" class="cmp-pane">
+        <div id="dm-kpis" class="dm-kpis"></div>
+        <article class="panel dm-card"><h3>Puerto Rico: nacimientos, defunciones y migración neta por año (1 jul. – 30 jun.)</h3><div id="dm-chart"></div><p class="dm-formula"><b>Ecuación compensadora:</b> P(t+1) − P(t) = (Nacimientos − Defunciones) + Migración neta + Residual. <b>Tasas:</b> componente ÷ promedio de la población al 1 de julio inicial y final × 1,000.</p><p id="dm-check" class="map-source"></p></article>
+        <article class="panel table-card"><div id="dm-table"></div><div class="source-line">Fuente: U.S. Census Bureau, Population Estimates Program (PEP), componentes del cambio para Puerto Rico. Los nacimientos y defunciones provienen de los registros vitales; el primer periodo abarca del 1 de abril al 30 de junio de 2020.</div></article>
+      </div>
+
+      <div id="dm-pane-migracion" class="cmp-pane" hidden>
+        <p class="notice dm-note">El Census Bureau publica la migración neta solo para Puerto Rico en conjunto. Para cada municipio, el Observatorio la <b>estima</b> con el método de supervivencia: compara la población de cada cohorte de edad en 2025 con la que se esperaría si nadie hubiera migrado, aplicando las probabilidades de sobrevivir de la tabla de vida de Puerto Rico. La diferencia es la migración neta de las personas de 5 años o más.</p>
+        <div class="dm-two">
+          <article class="panel dm-card"><h3>Tasa anual de migración neta por municipio</h3><div id="dm-mig-map"></div><div id="dm-mig-legend" class="cmp-legend"></div><p class="map-source">Pulsa un municipio para ver su perfil por edad. Proyección equirrectangular ajustada a 18.2° N.</p></article>
+          <article class="panel dm-card"><div class="cmp-row"><label>Municipio<select id="dm-mig-muni"></select></label></div><div id="dm-mig-perfil"></div></article>
+        </div>
+        <p id="dm-mig-val" class="dm-val"></p>
+        <article class="panel table-card"><div class="card-head"><div><h3>Migración neta estimada por municipio</h3></div><div class="exports"><label>Ordenar<select id="dm-mig-orden"><option value="tasa">Por tasa</option><option value="neta">Por personas</option><option value="nombre">Por nombre</option></select></label></div></div><div id="dm-mig-table"></div>
+        <div class="source-line">Fórmula: M(x+5) = P(x+5, 2025) − S(x) · P(x, 2020), con S(x) = ₅L(x+5) / ₅L(x) de la tabla de vida de Puerto Rico (ONU, World Population Prospects 2024), ajustada a las defunciones oficiales del PEP. Población por edad y sexo: U.S. Census Bureau, PEP. Es una estimación del Observatorio, no una cifra oficial.</div></article>
+      </div>
+
+      <div id="dm-pane-estructura" class="cmp-pane" hidden>
+        <div class="panel cmp-controls"><div class="cmp-row"><label class="grow">Indicador<select id="dm-est-ind"></select></label><label>Año<select id="dm-est-anio"></select></label><label>Pirámide de<select id="dm-est-muni"></select></label></div></div>
+        <div class="dm-two">
+          <article class="panel dm-card"><div id="dm-est-map"></div><div id="dm-est-legend" class="cmp-legend"></div></article>
+          <article class="panel dm-card"><div id="dm-piramide"></div></article>
+        </div>
+        <article class="panel table-card"><div id="dm-est-table"></div><div class="source-line">Fuente: U.S. Census Bureau, PEP, población por grupos de edad y sexo de los municipios (estimados al 1 de julio).</div></article>
+      </div>
+
+      <div id="dm-pane-crecimiento" class="cmp-pane" hidden>
+        <article class="panel dm-card"><h3>Tasa de crecimiento exponencial anual</h3><div id="dm-cre-map"></div><div id="dm-cre-legend" class="cmp-legend"></div><p class="dm-formula"><b>Fórmula:</b> r = ln(P<sub>2</sub> / P<sub>1</sub>) / t. Años para duplicarse o reducirse a la mitad = ln 2 / |r|.</p></article>
+        <article class="panel table-card"><div id="dm-cre-table"></div></article>
+      </div>
+
+      <div id="dm-pane-proyeccion" class="cmp-pane" hidden>
+        <p class="notice dm-note"><b>Proyección del Observatorio, no oficial.</b> El escenario de <b>tendencia</b> usa el método Hamilton–Perry: supone que cada cohorte de edad de cada municipio seguirá cambiando como lo hizo entre 2020 y 2025 (mortalidad y migración juntas), y estima los menores de 5 años con la razón de niños por mujer de 15 a 44 años. El escenario <b>sin migración</b> aplica solo la supervivencia y la misma fecundidad implícita; la diferencia entre ambos muestra el peso de la migración. El periodo base incluye los terremotos de 2020, la pandemia y años de migración atípica, por eso conviene leer los resultados como un rango y revisarlos con cada nueva edición de estimados.</p>
+        <div id="dm-pr-kpis" class="dm-kpis"></div>
+        <div class="dm-two wide">
+          <article class="panel dm-card"><h3>Puerto Rico: estimados 2020–2025 y proyecciones</h3><div id="dm-pr-chart"></div></article>
+          <article class="panel dm-card"><h3>Contraste con proyecciones independientes</h3><div id="dm-pr-ref"></div><p class="map-source">Las proyecciones independientes parten de otra población base; para compararlas se aplica su ritmo de cambio a la base del PEP.</p></article>
+        </div>
+        <div class="panel cmp-controls"><div class="cmp-row"><label class="grow">Escenario<select id="dm-p-esc"><option value="tendencia">Tendencia 2020–2025 (Hamilton–Perry)</option><option value="sin_migracion">Sin migración (solo nacimientos y defunciones)</option></select></label><label>Año<select id="dm-p-anio"></select></label><label>Pirámide de<select id="dm-p-muni"></select></label></div></div>
+        <div class="dm-two">
+          <article class="panel dm-card"><div id="dm-p-map"></div><div id="dm-p-legend" class="cmp-legend"></div><p class="map-source">Pulsa un municipio para ver su pirámide proyectada.</p></article>
+          <article class="panel dm-card"><div id="dm-p-piramide"></div></article>
+        </div>
+        <article class="panel table-card"><div id="dm-p-table"></div><div class="source-line">Bases: U.S. Census Bureau, PEP V2025 (población por edad y sexo, 2020 y 2025); tabla de vida de Puerto Rico de la ONU (WPP 2024) calibrada con las defunciones del PEP para el escenario sin migración. «Base atípica»: municipios con migración neta de ±10 por mil o más al año en 2020–2025, donde extrapolar la tendencia es menos fiable.</div></article>
+      </div>
+
+      <div id="dm-pane-formulas" class="cmp-pane" hidden>
+        <article class="panel dm-card"><h3>Fórmulas aplicadas</h3><div id="dm-formulas" class="formulas"></div></article>
+        <article class="panel dm-card"><h3>Análisis recomendados para una próxima fase</h3>
+          <div class="recs">
+            <div><h4>Proyección por componentes con supuestos explícitos</h4><p>Como complemento al Hamilton–Perry (ya incluido en la pestaña de proyección), un modelo de componentes separa fecundidad, mortalidad y migración por edad y permite escenarios alto, medio y bajo. Requiere nacimientos por edad de la madre y defunciones por edad del Registro Demográfico.</p><small>Smith, Tayman y Swanson (2013); Naciones Unidas, World Population Prospects.</small></div>
+            <div><h4>Cociente de localización y análisis de cambio y participación (shift-share)</h4><p>CL = (e<sub>i</sub>/e) / (E<sub>i</sub>/E) mide la especialización del empleo de un municipio en una industria frente a Puerto Rico; el shift-share separa el cambio del empleo en efecto general, de estructura y local. Requiere County Business Patterns por sector NAICS.</p><small>U.S. Census Bureau, County Business Patterns; Stimson, Stough y Roberts (2006).</small></div>
+            <div><h4>Índice de redistribución de Hoover · ya disponible</h4><p>Implementado en la sección <a href="#socioeconomico">Análisis socioeconómico → Redistribución territorial</a>, con el índice de concentración, la serie 1960–2025 y la redistribución entre barrios de cada municipio.</p><small>Hoover (1941); Plane y Rogerson (1994).</small></div>
+            <div><h4>Demanda de vivienda por tasas de jefatura</h4><p>Hogares = Σ población(edad) × tasa de jefatura(edad). Combinado con la proyección por cohortes, estima cuántas viviendas ocupadas requerirá cada municipio. Requiere hogares por edad del jefe (ACS).</p><small>Smith, Tayman y Swanson (2013).</small></div>
+          </div>
+        </article>
+        <article class="panel dm-card"><h3>Referencias</h3><ul class="crit-list">
+          <li>U.S. Census Bureau (2026). <i>Methodology for the United States Population Estimates: Vintage 2025</i>. <a href="https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2025/methods-statement-v2025.pdf" target="_blank" rel="noopener">Enlace ↗</a></li>
+          <li>U.S. Census Bureau (2026). <i>NST-EST2025-ALLDATA: Annual Population Estimates, Estimated Components of Resident Population Change, and Rates of the Components</i> (diseño de archivo). <a href="https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/NST-EST2025-ALLDATA.pdf" target="_blank" rel="noopener">Enlace ↗</a></li>
+          <li>U.S. Census Bureau (2026). <i>Puerto Rico Municipios Population by Characteristics: 2020–2025</i>. <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-detail-puerto-rico-municipios.html" target="_blank" rel="noopener">Enlace ↗</a></li>
+          <li>Naciones Unidas, DESA, División de Población (2024). <i>World Population Prospects 2024: Methodology of the United Nations population estimates and projections</i>. <a href="https://population.un.org/WPP/Publications/Files/WPP2024_Methodology.pdf" target="_blank" rel="noopener">Enlace ↗</a></li>
+          <li>Naciones Unidas (1970). <i>Manual VI: Methods of Measuring Internal Migration</i>. Population Studies No. 46. <a href="https://www.un.org/development/desa/pd/node/2994" target="_blank" rel="noopener">Enlace ↗</a></li>
+          <li>Siegel, J. S. y Swanson, D. A. (Eds.) (2004). <i>The Methods and Materials of Demography</i> (2.ª ed.). Elsevier Academic Press.</li>
+          <li>Preston, S. H., Heuveline, P. y Guillot, M. (2001). <i>Demography: Measuring and Modeling Population Processes</i>. Blackwell.</li>
+          <li>Swanson, D. A., Schlottmann, A. y Schmidt, B. (2010). Forecasting the population of census tracts by age and sex: An example of the Hamilton–Perry method in action. <i>Population Research and Policy Review, 29</i>(1), 47–63. <a href="https://doi.org/10.1007/s11113-009-9144-7" target="_blank" rel="noopener">doi ↗</a></li>
+          <li>Smith, S. K., Tayman, J. y Swanson, D. A. (2013). <i>A Practitioner's Guide to State and Local Population Projections</i>. Springer.</li>
+          <li>Hamilton, C. H. y Perry, J. (1962). A short method for projecting population by age from one decennial census to another. <i>Social Forces, 41</i>(2), 163–170.</li>
+          <li>Hoover, E. M. (1941). Interstate redistribution of population, 1850–1940. <i>The Journal of Economic History, 1</i>(2), 199–205.</li>
+          <li>Plane, D. A. y Rogerson, P. A. (1994). <i>The Geographical Analysis of Population: With Applications to Planning and Business</i>. Wiley.</li>
+          <li>Stimson, R. J., Stough, R. R. y Roberts, B. H. (2006). <i>Regional Economic Development: Analysis and Planning Strategy</i> (2.ª ed.). Springer.</li>
+        </ul></article>
+      </div>
+      </div>
+    </section>
+    <section id="socioeconomico" aria-labelledby="socioeconomico-title">
+      <div class="section-header"><div><h2 id="socioeconomico-title">Análisis socioeconómico</h2><p>Pobreza, empleo, educación, vivienda y redistribución de la población, con márgenes de error, fiabilidad y pruebas de significancia del Census Bureau. Se recalcula solo cuando el Observatorio integra una edición nueva.</p><p class="map-source" id="se-meta"></p></div><div class="exports"><button id="se-dl" class="btn accent"><i data-icon="download"></i> Excel</button></div></div>
+      <div id="se-root"><p class="map-source">Cargando el análisis socioeconómico…</p></div>
+    </section>
+    <section id="catalogo" aria-labelledby="catalogo-title">
+      <div class="section-header"><div><h2 id="catalogo-title">Catálogo de productos</h2><p>Busca series, archivos históricos, programas y documentación oficial.</p></div></div>
+      <div class="panel catalog">
+        <div class="catalog-filters">
+          <label class="search-field catalog-search"><i data-icon="search"></i><input id="catalog-search" type="search" placeholder="Buscar por producto, tema o año…" aria-label="Buscar producto"></label>
+          <select id="catalog-category" aria-label="Tema"><option value="">Todos los temas</option></select>
+          <select id="catalog-geo" aria-label="Cobertura geográfica"><option value="">Todas las geografías</option><option value="pr">Puerto Rico</option><option value="municipio">Municipios</option><option value="barrio">Barrios</option></select>
+        </div>
+        <div id="catalog-count" class="catalog-count" role="status">Cargando catálogo…</div>
+        <div id="catalog-items" class="catalog-grid"></div>
+        <div id="catalog-pages" class="pagination"></div>
+      </div>
+    </section>
+    <section id="metodologia" aria-labelledby="metodologia-title">
+      <div class="section-header"><div><h2 id="metodologia-title">Fuentes y metodología</h2><p>Consulta la procedencia, los periodos y la comparabilidad de las cifras.</p></div></div>
+      <div class="method-grid">
+        <article class="panel method-card"><i data-icon="map"></i><h3>Geografías censales</h3><p>El Census Bureau publica los municipios como equivalentes a condados y los barrios y barrios-pueblo como subdivisiones de municipio. Las zonas urbanas y comunidades se publican con otra clasificación.</p><a href="https://www.census.gov/geographies/reference-files/2020/geo/state-local-geo-guides-2020/puerto-rico.html" target="_blank" rel="noopener">Guía geográfica de Puerto Rico ↗</a><div class="geo-downloads"><a href="./data/municipios.geojson" download>Municipios</a><a href="./data/barrios.geojson" download>Barrios</a><a href="./data/subbarrios.geojson" download>Subbarrios</a><a href="./data/lugares.geojson" download>Lugares censales</a></div></article>
+        <article class="panel method-card"><i data-icon="chart"></i><h3>Recuentos y estimados</h3><p>El Censo Decenal cuenta población y vivienda. PEP revisa sus estimados anuales. PRCS publica estimados por periodos, con márgenes de error al 90 % cuando están disponibles.</p><a href="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html" target="_blank" rel="noopener">Comparar datos de la encuesta ↗</a></article>
+        <article class="panel method-card"><i data-icon="layers"></i><h3>Actualización del catálogo</h3><p id="update-status">El catálogo inicial incluye enlaces a las publicaciones originales y productos con cifras listas para explorar.</p><a href="https://api.census.gov/data.html" target="_blank" rel="noopener">Inventario oficial de conjuntos de datos ↗</a></article>
+      </div>
+    </section>
+    <footer><span>Observatorio Censal PR</span><span>Datos y cartografía del U.S. Census Bureau</span><span>Vistas en español</span></footer>
+  </div>
+</main>
+</body>
+</html>
