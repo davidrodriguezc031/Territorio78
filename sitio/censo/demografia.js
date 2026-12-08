@@ -26,6 +26,8 @@ const INDICES = {
   masculinidad:{label:'Razón de masculinidad', unit:'hombres por cada 100 mujeres', f:'Hombres / Mujeres × 100'},
   pct_65:{label:'Población de 65 años o más', unit:'% de la población', f:'(65+) / Población × 100'},
   pct_0_14:{label:'Población de 0 a 14 años', unit:'% de la población', f:'(0–14) / Población × 100'},
+  soporte:{label:'Razón de soporte potencial', unit:'personas de 15–64 por cada persona de 65+', f:'(15–64) / (65+)'},
+  reemplazo:{label:'Índice de reemplazo laboral', unit:'personas de 15–19 por cada 100 de 60–64', f:'(15–19) / (60–64) × 100'},
   edad_mediana:{label:'Edad mediana', unit:'años', f:'Edad que divide la población en dos mitades (calculada por el Census Bureau con edades simples)'}
 };
 
@@ -70,7 +72,7 @@ function grupoMig() {
   return {nombre:nombreGrupo(), a:{pob:a}, b:{pob:b}, migracion:{neta:nm, hombres:h, mujeres:m, por_edad:edad, periodo:D.municipios[ids[0]].migracion.periodo, tasa_anual_por_mil:1000 * nm / ((D.vintage - 2020) * (a + b) / 2)}};
 }
 function sumaGrupos(list) { const t = {gh:Array(18).fill(0), gm:Array(18).fill(0), h:0, m:0, pob:0}; for (const a of list) { a.gh.forEach((v, i) => t.gh[i] += v); a.gm.forEach((v, i) => t.gm[i] += v); t.h += a.h; t.m += a.m; t.pob += a.pob; } return t; }
-function indicesDe(t) { const g = t.gh.map((v, i) => v + t.gm[i]); const j = g[0] + g[1] + g[2], ad = g.slice(3, 13).reduce((p, q) => p + q, 0), my = g.slice(13).reduce((p, q) => p + q, 0); return {dep_total:100 * (j + my) / ad, dep_juvenil:100 * j / ad, dep_vejez:100 * my / ad, envejecimiento:100 * my / j, masculinidad:100 * t.h / t.m, pct_65:100 * my / t.pob, pct_0_14:100 * j / t.pob}; }
+function indicesDe(t) { const g = t.gh.map((v, i) => v + t.gm[i]); const j = g[0] + g[1] + g[2], ad = g.slice(3, 13).reduce((p, q) => p + q, 0), my = g.slice(13).reduce((p, q) => p + q, 0); return {dep_total:100 * (j + my) / ad, dep_juvenil:100 * j / ad, dep_vejez:100 * my / ad, envejecimiento:100 * my / j, masculinidad:100 * t.h / t.m, pct_65:100 * my / t.pob, pct_0_14:100 * j / t.pob, soporte:ad / my, reemplazo:100 * g[3] / g[12]}; }
 
 /* ---------- 1. Componentes del cambio (Puerto Rico) ---------- */
 function renderComponentes() {
@@ -149,7 +151,7 @@ function renderPerfil() {
 }
 
 /* ---------- 3. Estructura por edad ---------- */
-function indVal(m, y, ind) { const a = m.anios[y]; return ind === 'edad_mediana' ? a.edad_mediana : a.ind[ind]; }
+function indVal(m, y, ind) { const a = m.anios[y]; return ind === 'edad_mediana' ? a.edad_mediana : a.ind[ind] ?? indicesDe(a)[ind]; }
 function renderEstructura() {
   const y = st.anio || String(D.vintage), ind = st.ind, I = INDICES[ind];
   const all = []; for (const [, m] of munis()) for (const yy of Object.keys(m.anios)) all.push(indVal(m, yy, ind));
@@ -281,7 +283,7 @@ async function descargar() {
   const mig = [['GEOID', 'Municipio', 'Periodo', 'Población 2020', 'Población ' + D.vintage, 'Migración neta 5+', 'Hombres', 'Mujeres', 'Tasa anual por 1,000'].concat(ages.map(a => 'Edad ' + a))]
     .concat(munis().map(([g, m]) => [g, m.nombre, m.migracion.periodo, m.anios['2020'].pob, m.anios[String(D.vintage)].pob, m.migracion.neta, m.migracion.hombres, m.migracion.mujeres, m.migracion.tasa_anual_por_mil].concat(m.migracion.por_edad)));
   const est = [['GEOID', 'Municipio', 'Año', 'Población', 'Hombres', 'Mujeres', 'Edad mediana'].concat(Object.keys(INDICES).filter(k => k !== 'edad_mediana').map(k => INDICES[k].label))];
-  for (const [g, m] of munis()) for (const [y, a] of Object.entries(m.anios)) est.push([g, m.nombre, +y, a.pob, a.h, a.m, a.edad_mediana].concat(Object.keys(INDICES).filter(k => k !== 'edad_mediana').map(k => a.ind[k])));
+  for (const [g, m] of munis()) for (const [y, a] of Object.entries(m.anios)) est.push([g, m.nombre, +y, a.pob, a.h, a.m, a.edad_mediana].concat(Object.keys(INDICES).filter(k => k !== 'edad_mediana').map(k => a.ind[k] ?? indicesDe(a)[k])));
   const cre = [['GEOID', 'Municipio', 'Periodo', 'r anual (%)', 'Años para mitad/doble']].concat(munis().map(([g, m]) => [g, m.nombre, m.crecimiento.periodo, m.crecimiento.r_anual_pct, m.crecimiento.anios_mitad_o_doble ?? '']));
   const c = D.supervivencia.calibracion;
   const sup = [['Grupo al inicio', 'Grupo al final', 'S ONU hombres', 'S ONU mujeres', 'S ajustada hombres', 'S ajustada mujeres']]
@@ -315,7 +317,9 @@ const FORMULAS = [
   ['Dependencia total', '[(0–14) + (65+)] / (15–64) × 100', 'Naciones Unidas, World Population Prospects'],
   ['Dependencia juvenil y de vejez', '(0–14) / (15–64) × 100;  (65+) / (15–64) × 100', 'Naciones Unidas, World Population Prospects'],
   ['Índice de envejecimiento', '(65+) / (0–14) × 100', 'Siegel y Swanson (2004)'],
-  ['Razón de masculinidad', 'Hombres / Mujeres × 100', 'Siegel y Swanson (2004)']
+  ['Razón de masculinidad', 'Hombres / Mujeres × 100', 'Siegel y Swanson (2004)'],
+  ['Razón de soporte potencial', '(15–64) / (65+)', 'Inversa del índice de dependencia de vejez; Naciones Unidas publica también la variante (20–64) / (65+)'],
+  ['Índice de reemplazo laboral', '(15–19) / (60–64) × 100', 'Criterio del Observatorio: compara quienes entran en edad de trabajar con quienes se acercan al retiro']
 ];
 
 

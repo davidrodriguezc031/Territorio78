@@ -71,7 +71,7 @@ function aggregate(ds, variable, ids) {
 const json = async path => { const r = await fetch(path); if (!r.ok) throw Error(r.status+' '+path); return r.json(); };
 function nav() {
   const key = location.hash.slice(1) || 'inicio';
-  const active = document.querySelector('[data-nav="'+({inicio:'inicio',explorar:'explorar',mapa:'mapa',comparar:'comparar',demografia:'demografia',catalogo:'catalogo',metodologia:'metodologia'}[key] || 'inicio')+'"]');
+  const active = document.querySelector('[data-nav="'+({inicio:'inicio',explorar:'explorar',mapa:'mapa',comparar:'comparar',demografia:'demografia',socioeconomico:'socioeconomico',catalogo:'catalogo',metodologia:'metodologia'}[key] || 'inicio')+'"]');
   for (const a of document.querySelectorAll('[data-nav]')) a.removeAttribute('aria-current');
   active.setAttribute('aria-current','location');
   $('breadcrumb').textContent = active.textContent.trim();
@@ -467,3 +467,6 @@ import('./comparar.js'+new URL(import.meta.url).search).then(m=>m.initComparar()
 
 /* Análisis demográfico */
 import('./demografia.js'+new URL(import.meta.url).search).then(m=>m.initDemografia()).catch(e=>{console.error(e);$('dm-root').innerHTML='<p class="notice">No se pudo cargar el análisis demográfico.</p>';});
+
+/* Análisis socioeconómico */
+import('./socioeconomico.js'+new URL(import.meta.url).search).then(m=>m.initSocioeconomico()).catch(e=>{console.error(e);$('se-root').innerHTML='<p class="notice">No se pudo cargar el análisis socioeconómico.</p>';});

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Observatorio Censal de Puerto Rico</title>
 <meta name="description" content="Consulta estadísticas oficiales del Censo de Estados Unidos para Puerto Rico, sus municipios y barrios.">
-<link rel="stylesheet" href="style.css?v=20261120e">
-<script type="module" src="app.js?v=20261120e"></script>
+<link rel="stylesheet" href="style.css?v=20261205a">
+<script type="module" src="app.js?v=20261205a"></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
@@ -20,6 +20,7 @@
     <a href="#mapa" data-nav="mapa"><i data-icon="map"></i>Mapa interactivo</a>
     <a href="#comparar" data-nav="comparar"><i data-icon="layers"></i>Comparar periodos</a>
     <a href="#demografia" data-nav="demografia"><i data-icon="chart"></i>Análisis demográfico</a>
+    <a href="#socioeconomico" data-nav="socioeconomico"><i data-icon="chart"></i>Análisis socioeconómico</a>
     <a href="#catalogo" data-nav="catalogo"><i data-icon="layers"></i>Catálogo de productos</a>
     <a href="#metodologia" data-nav="metodologia"><i data-icon="book"></i>Fuentes y metodología</a>
   </nav>
@@ -189,7 +190,7 @@
           <div class="recs">
             <div><h4>Proyección por componentes con supuestos explícitos</h4><p>Como complemento al Hamilton–Perry (ya incluido en la pestaña de proyección), un modelo de componentes separa fecundidad, mortalidad y migración por edad y permite escenarios alto, medio y bajo. Requiere nacimientos por edad de la madre y defunciones por edad del Registro Demográfico.</p><small>Smith, Tayman y Swanson (2013); Naciones Unidas, World Population Prospects.</small></div>
             <div><h4>Cociente de localización y análisis de cambio y participación (shift-share)</h4><p>CL = (e<sub>i</sub>/e) / (E<sub>i</sub>/E) mide la especialización del empleo de un municipio en una industria frente a Puerto Rico; el shift-share separa el cambio del empleo en efecto general, de estructura y local. Requiere County Business Patterns por sector NAICS.</p><small>U.S. Census Bureau, County Business Patterns; Stimson, Stough y Roberts (2006).</small></div>
-            <div><h4>Índice de redistribución de Hoover</h4><p>H = ½ Σ |p<sub>i,t2</sub> − p<sub>i,t1</sub>|, con p<sub>i</sub> como la proporción de la población de Puerto Rico en el municipio i. Resume en un número cuánto se redistribuye la población entre municipios.</p><small>Hoover (1941); Plane y Rogerson (1994).</small></div>
+            <div><h4>Índice de redistribución de Hoover · ya disponible</h4><p>Implementado en la sección <a href="#socioeconomico">Análisis socioeconómico → Redistribución territorial</a>, con el índice de concentración, la serie 1960–2025 y la redistribución entre barrios de cada municipio.</p><small>Hoover (1941); Plane y Rogerson (1994).</small></div>
             <div><h4>Demanda de vivienda por tasas de jefatura</h4><p>Hogares = Σ población(edad) × tasa de jefatura(edad). Combinado con la proyección por cohortes, estima cuántas viviendas ocupadas requerirá cada municipio. Requiere hogares por edad del jefe (ACS).</p><small>Smith, Tayman y Swanson (2013).</small></div>
           </div>
         </article>
@@ -210,6 +211,10 @@
         </ul></article>
       </div>
       </div>
+    </section>
+    <section id="socioeconomico" aria-labelledby="socioeconomico-title">
+      <div class="section-header"><div><h2 id="socioeconomico-title">Análisis socioeconómico</h2><p>Pobreza, empleo, educación, vivienda y redistribución de la población, con márgenes de error, fiabilidad y pruebas de significancia del Census Bureau. Se recalcula solo cuando el Observatorio integra una edición nueva.</p><p class="map-source" id="se-meta"></p></div><div class="exports"><button id="se-dl" class="btn accent"><i data-icon="download"></i> Excel</button></div></div>
+      <div id="se-root"><p class="map-source">Cargando el análisis socioeconómico…</p></div>
     </section>
     <section id="catalogo" aria-labelledby="catalogo-title">
       <div class="section-header"><div><h2 id="catalogo-title">Catálogo de productos</h2><p>Busca series, archivos históricos, programas y documentación oficial.</p></div></div>

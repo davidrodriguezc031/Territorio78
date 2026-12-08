@@ -48,3 +48,15 @@ table.cmp tr.selrow td{background:#eef6f3;font-weight:650}table.cmp tr.selrow .g
 .dm-selbar{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;padding:11px 14px;margin-bottom:10px}.dm-selbar .map-source{flex:1;min-width:240px;margin:0}.linkish.grp{color:#173239;font-weight:750}.dm-export .dm-selbar{display:none}
 .filter-grid .mp-field{min-width:0}#parent-sel .mp-pop{left:auto;right:0}.table-card tr.selrow td{background:#eef6f3;font-weight:650}.map-frame path.ctx{stroke:#fff;cursor:default}
 @media(max-width:650px){.filter-grid #parent-label{grid-column:1/-1}#parent-sel .mp-pop{left:0;right:auto}}
+
+/* Análisis socioeconómico */
+.se-cv{display:inline-block;font-size:10px;font-weight:750;border-radius:99px;padding:1px 7px;text-transform:uppercase;letter-spacing:.03em;background:#eef1f0;color:#5b6f74}
+.se-cv.alta{background:#e1f1e7;color:#1f6b43}
+.se-cv.media{background:#fff2e1;color:#8a5212}
+.se-cv.baja{background:#fbe3dc;color:#9a2f12}
+.se-sig{font-size:10.5px;font-weight:750;color:#173239;background:#e8f2ef;border-radius:99px;padding:1px 6px}
+.cmp-map .geo.fino path{stroke-width:.25}
+.cmp-map .se-borde path{fill:none;stroke:#173239;stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}
+#se-perfil h4{margin:0 0 8px;font-size:15px}
+#se-root .table-card h3{margin:12px 13px 6px;font-size:14px}
+#se-root .dm-card h3{margin:0 0 8px;font-size:14px}
