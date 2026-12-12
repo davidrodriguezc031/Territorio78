@@ -200,7 +200,7 @@ function vMet(){return `<div class="card"><h2>Reglas y fórmulas</h2><table>
 const TABS={Mapa:vMapa,'Ficha municipal':vMun,'Planes territoriales':vPOT,'Planes de ensanche':()=>vSp('Ensanche'),'Planes de área':()=>vSp('Área'),Repositorio:vRepo,'Metodología':vMet};
 function render(){calc();$('#tip').style.display='none';$('#nav').innerHTML=Object.keys(TABS).map(t=>`<button role="tab" aria-selected="${t===tab}" data-tab="${t}">${t}</button>`).join('');$('#view').innerHTML=TABS[tab]();if(tab==='Mapa'){bindMap();paint();side()}}
 $('#af').innerHTML='<option value="">Todas</option>'+[...new Set(D.m.flatMap(m=>m.af))].sort().map(a=>`<option>${a}</option>`).join('');
-$('#ml').innerHTML=D.m.map(m=>`<option value="${m.name}">`).join('');$('#cut').value=D.cut;
+$('#ml').innerHTML=D.m.map(m=>`<option value="${m.name}">`).join('');$('#cut').value=[D.cut,new Date().toLocaleDateString('en-CA',{timeZone:'America/Puerto_Rico'})].sort()[1];
 ['#af','#st','#mode','#cut'].forEach(s=>$(s).addEventListener('change',render));
 const nz=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 $('#q').addEventListener('change',e=>{const m=D.m.find(x=>nz(x.name)===nz(e.target.value))||D.m.find(x=>e.target.value&&nz(x.name).startsWith(nz(e.target.value)));if(m){sel=m;if(tab!=='Mapa')tab='Ficha municipal';render()}});
